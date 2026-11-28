@@ -1,65 +1,198 @@
-# Wander India — Tour Booking Platform
+# Wander India – Full-Stack Tour Booking Platform
 
-A full-stack travel discovery and booking starter built with React 19, TypeScript, Vite, Express, MongoDB and Mongoose.
+Wander India is a full-stack travel discovery and tour booking web application that helps users explore destinations across India, discover tour packages, receive personalized recommendations, and manage their bookings.
 
 ## Features
-- Responsive destination discovery, search and category filters
-- Tour detail pages with itinerary highlights and estimated pricing
-- Preference-based recommendation endpoint (`POST /api/recommendations`)
-- Express REST API and MongoDB/Mongoose models
-- JWT registration/login with bcrypt password hashing
-- Authenticated booking creation, booking history and cancellation for pending bookings
 
-## Requirements
-- Node.js 20+
-- MongoDB Community Server running locally, or a MongoDB Atlas connection string
+### User Features
+- Responsive homepage with destination and tour discovery
+- Search and category-based tour filtering
+- Detailed tour information and pricing
+- Personalized tour recommendations based on budget, interests and destination
+- User registration and login
+- JWT-based authentication
+- Create and view tour bookings
+- Cancel pending bookings
+- Personal booking history
 
-## Run locally
-1. Extract the project and open its folder in VS Code.
-2. Install dependencies:
-   ```bash
-   npm install
-   ```
-3. Create your environment file:
-   ```bash
-   cp .env.example .env
-   ```
-4. Ensure MongoDB is running. For Atlas, replace `MONGODB_URI` in `.env` with your connection string.
-5. Seed the sample tour packages:
-   ```bash
-   node server/seed.js
-   ```
-6. Start frontend and backend together:
-   ```bash
-   npm run dev
-   ```
-7. Open `http://localhost:5173`. API runs on `http://localhost:5000`.
+### Admin Features
+- Protected Admin Dashboard with role-based access
+- Overview of platform statistics
+- View and manage registered users
+- View and manage customer bookings
+- Update booking statuses
+- Add, edit and delete tour packages
+- Separate administrator and regular-user permissions
 
-## Main API routes
-| Method | Route | Purpose |
-|---|---|---|
-| GET | `/api/health` | API health |
-| GET | `/api/tours` | List/search/filter tours |
-| GET | `/api/tours/:id` | Tour detail |
-| POST | `/api/auth/register` | Create account |
-| POST | `/api/auth/login` | Login |
-| GET | `/api/auth/me` | Current user (JWT) |
-| POST | `/api/bookings` | Create booking (JWT) |
-| GET | `/api/bookings/my` | User booking history (JWT) |
-| PATCH | `/api/bookings/:id/cancel` | Cancel pending booking (JWT) |
-| POST | `/api/recommendations` | Recommend tours by budget/interests/destination |
+## Technology Stack
 
-### Recommendation request example
-```json
-{
-  "budget": 16000,
-  "interests": ["Nature", "Adventure"],
-  "destination": ""
-}
+**Frontend**
+- React 19
+- TypeScript
+- Vite
+- React Router
+- Lucide React
+- CSS
+
+**Backend**
+- Node.js
+- Express.js
+- REST API
+- JSON Web Tokens (JWT)
+- bcrypt
+
+**Database**
+- MongoDB
+- Mongoose
+
+**Development Tools**
+- Git and GitHub
+- Visual Studio Code
+- npm
+
+## Project Structure
+
+```text
+wander-india-project/
+├── server/
+│   ├── createAdmin.js
+│   ├── index.js
+│   └── seed.js
+├── src/
+│   ├── AdminDashboard.tsx
+│   ├── adminApi.ts
+│   ├── App.tsx
+│   ├── api.ts
+│   ├── data.ts
+│   ├── main.tsx
+│   └── styles.css
+├── .env.example
+├── .gitignore
+├── index.html
+├── package.json
+├── package-lock.json
+├── tsconfig.json
+└── vite.config.ts
 ```
 
-## Important implementation notes
-- The current React UI uses local sample tour data so the experience can be previewed without MongoDB. The Express API and seed script are included separately.
-- The booking card currently demonstrates the booking flow locally. To persist bookings, connect the detail page form to `POST /api/bookings` after registration/login and send `Authorization: Bearer <token>`.
-- This is a portfolio/demo project, not a production travel agency. Before real payments or customer use, add payment gateway integration, email verification, rate limiting, input validation, CSRF/security headers, logging, booking inventory/availability checks, cancellation/refund rules and privacy/terms pages.
-- Do not commit `.env` or real credentials to GitHub.
+## Getting Started
+
+### Prerequisites
+- Node.js 20 or later
+- npm
+- MongoDB Community Server or MongoDB Atlas
+
+### Installation
+
+1. Clone the repository:
+
+```bash
+git clone https://github.com/Saloni-Rani/Wander-India.git
+```
+
+2. Navigate into the project:
+
+```bash
+cd Wander-India
+```
+
+3. Install dependencies:
+
+```bash
+npm install
+```
+
+4. Create your environment file:
+
+```bash
+cp .env.example .env
+```
+
+5. Configure the `.env` file:
+
+```env
+PORT=5001
+MONGODB_URI=mongodb://127.0.0.1:27017/wander_india
+JWT_SECRET=your_long_random_secret
+CLIENT_URL=http://localhost:5173
+
+ADMIN_NAME=Your Admin Name
+ADMIN_EMAIL=your_admin_email
+ADMIN_PASSWORD=your_secure_password
+```
+
+Use your own private credentials and a strong randomly generated JWT secret. Never commit `.env` to GitHub.
+
+6. Start MongoDB and seed the sample tours:
+
+```bash
+node server/seed.js
+```
+
+7. Create or update the administrator account:
+
+```bash
+node server/createAdmin.js
+```
+
+8. Start the application:
+
+```bash
+npm run dev
+```
+
+9. Open the application:
+
+Frontend: http://localhost:5173
+
+Backend API: http://localhost:5001
+
+## API Overview
+
+| Method | Endpoint | Description |
+|---|---|---|
+| GET | `/api/health` | API health check |
+| GET | `/api/tours` | Retrieve tours |
+| GET | `/api/tours/:id` | Retrieve tour details |
+| POST | `/api/auth/register` | Register a user |
+| POST | `/api/auth/login` | Authenticate a user |
+| GET | `/api/auth/me` | Retrieve current user |
+| POST | `/api/bookings` | Create a booking |
+| GET | `/api/bookings/my` | Retrieve user bookings |
+| PATCH | `/api/bookings/:id/cancel` | Cancel a pending booking |
+| POST | `/api/recommendations` | Get personalized tour recommendations |
+
+Protected endpoints require a valid JWT authentication token. Administrator endpoints additionally require administrator privileges.
+
+## Security Features
+
+- Password hashing using bcrypt
+- JWT-based authentication
+- Role-based authorization for administrator routes
+- Protected booking and admin operations
+- Environment variables for sensitive configuration
+- Git exclusion of private environment files
+
+## Project Limitations
+
+This is an academic portfolio project and not a production-ready travel agency.
+
+- Online payment gateway integration is not implemented.
+- Email verification and OTP authentication are not implemented.
+- Production deployment and real-time tour availability management are not included.
+
+Additional production security measures and customer-facing policies would be required before handling real customer transactions.
+
+## Author
+
+**Saloni Rani**
+
+B.Tech – Computer Science and Engineering (Cloud Computing)
+
+GitHub: https://github.com/Saloni-Rani
+
+LinkedIn: https://www.linkedin.com/in/saloni-rani/
+
+---
+
+*Built as a full-stack academic portfolio project to demonstrate frontend development, backend API development, database integration, authentication and role-based access control.*

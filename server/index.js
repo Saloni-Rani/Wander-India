@@ -125,7 +125,9 @@ const escapeRegex = value =>
   String(value).replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
 
 // -------------------- GENERAL ROUTES --------------------
-
+app.get('/', (_req, res) => {
+  res.send('Wander India API is running successfully!')
+})
 app.get('/api/health', (_req, res) => {
   res.json({ status: 'ok', service: 'Wander India API' })
 })

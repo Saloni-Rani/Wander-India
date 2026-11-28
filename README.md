@@ -196,3 +196,8 @@ LinkedIn: https://www.linkedin.com/in/saloni-rani/
 ---
 
 *Built as a full-stack academic portfolio project to demonstrate frontend development, backend API development, database integration, authentication and role-based access control.*
+# Wander India – Tour Booking Platform
+
+🌐 **Live Website:** https://wander-india-nine.vercel.app
+
+💻 **GitHub Repository:** https://github.com/Saloni-Rani/Wander-India

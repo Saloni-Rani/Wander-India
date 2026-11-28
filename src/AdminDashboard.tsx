@@ -66,7 +66,7 @@ export default function AdminDashboard({ token }: { token: string }) {
           getAdminOverview(token),
           getAdminUsers(token),
           getAdminBookings(token),
-          fetch('http://localhost:5001/api/tours').then(async response => {
+          fetch(`${import.meta.env.VITE_API_URL || 'http://localhost:5001/api'}/tours`).then(async response => {
             if (!response.ok) throw new Error('Unable to load tours')
             return response.json() as Promise<Tour[]>
           })
